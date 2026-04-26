@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if the user is an admin
+    function isAdmin() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // User Collection Rules
+    match /users/{userId} {
+      // Users can read their own profile; Admins can read all profiles
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      
+      // Users can create their own profile once
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      
+      // Users can update their own profile, but cannot change the isAdmin flag
+      // Admins can update anything
+      allow update: if isAdmin() || 
+        (isAuthenticated() && request.auth.uid == userId && 
+         request.resource.data.isAdmin == resource.data.isAdmin);
+    }
+
+    // Menu Collection Rules
+    match /menu/{itemId} {
+      // Everyone (authenticated) can view the menu
+      allow read: if isAuthenticated();
+      
+      // Only Admins can modify the menu
+      allow write: if isAdmin();
+    }
+
+    // Orders Collection Rules
+    match /orders/{orderId} {
+      // Admins can read/write all orders
+      allow read, write: if isAdmin();
+      
+      // Students can read their own orders and create new ones
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+  }
+}

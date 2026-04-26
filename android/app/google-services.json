@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1054088840645",
+    "project_id": "vvu-eat",
+    "storage_bucket": "vvu-eat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1054088840645:android:8c8517d479a467706737ac",
+        "android_client_info": {
+          "package_name": "com.example.valley_campus_eat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAJRetnU0J_1gWubTevFiyHBxIBJFxpNy0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

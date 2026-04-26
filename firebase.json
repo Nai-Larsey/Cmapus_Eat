@@ -1,0 +1,38 @@
+{
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ]
+    }
+  ],
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "vvu-eat",
+          "appId": "1:1054088840645:android:8c8517d479a467706737ac",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "vvu-eat",
+          "configurations": {
+            "android": "1:1054088840645:android:8c8517d479a467706737ac",
+            "ios": "1:1054088840645:ios:f68ae195d3cdf6b26737ac",
+            "macos": "1:1054088840645:ios:f68ae195d3cdf6b26737ac",
+            "web": "1:1054088840645:web:bece1343ead6d9136737ac",
+            "windows": "1:1054088840645:web:d469b6db25279f006737ac"
+          }
+        }
+      }
+    }
+  }
+}
